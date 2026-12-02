@@ -1,0 +1,208 @@
+# Operación Multiverso — STARK-CI
+
+## 1. Datos del proyecto
+
+- **Alumno:** Alex Baier
+- **Fecha:** 02 Diciembre 2026
+- **Sistema Operativo** Ubuntu 26
+
+
+## 2. Objetivo
+
+Aprender a utilizar GitHub Actions para comprobar automáticamente un proyecto de Python mediante pruebas unitarias, detectar errores antes de fusionar ramas y generar informes descargables.
+
+## 3. Estructura del proyecto
+
+```text
+stark-multiverso-actions/
+├── .github/
+│   └── workflows/
+│       └── stark-ci.yml
+├── heroes/
+│   └── __init__.py
+├── tests/
+│   ├── __init__.py
+│   └── test_multiverso.py
+├── multiverso.py
+├── generar_informe.py
+├── README.md
+└── .gitignore
+```
+- Los archivos init de python sirven para inicializar las carpetas como paquetes. 
+- multiverso.py - el script principal de automatización
+- workflows - contiene el .yml de automatización 
+
+[Script de Python](multiverso.py)
+
+- Contiene un diccionario de universos con sus héroes y cuatro funciones para consultar y modificar sus datos
+```python
+python3 multiverso.py
+```
+```
+=== SISTEMA STARK MULTIVERSO ===
+Tierra-616: 3 héroes
+Tierra-838: 2 héroes
+Tierra-199999: 2 héroes
+```
+
+En gitignore:
+```
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+```
+
+Readme inicial
+
+[README](README.md)
+
+Hacemos el commit
+```sh
+git add .
+git commit -m "Inicio del proyecto STARK Multiverso"
+```
+
+
+## 4. Pruebas unitarias
+
+**Comando utilizado:**
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+- **Pruebas iniciales:** 5.
+- **Pruebas finales:** [Número, incluyendo las añadidas].
+- **Qué se comprueba:** contar héroes, consultar héroes, añadirlos, evitar duplicados y consultar universos inexistentes.
+- **Resultado:** [OK / errores encontrados y corregidos].
+
+![Pruebas ejecutadas localmente](img/01-pruebas-locales.png)
+
+## 5. Primer workflow: STARK-CI
+
+**Archivo:** `.github/workflows/stark-ci.yml`
+
+Un *workflow* es una automatización definida en YAML que se ejecuta en GitHub según los eventos configurados.
+
+| Evento | Cuándo se ejecuta |
+| --- | --- |
+| `push` | Al publicar cambios en `main`. |
+| `pull_request` | Al abrir o actualizar una PR hacia `main`. |
+| `workflow_dispatch` | Al iniciarlo manualmente desde GitHub. |
+
+**Primera ejecución automática:** [Resultado y breve descripción]
+
+**Ejecución manual:** [Resultado]
+
+![Primera ejecución correcta en Actions](img/02-actions-correcto.png)
+
+## 6. Error provocado: Ultron
+
+- **Rama:** `feature/ultron`
+- **Archivo modificado:** `multiverso.py`
+- **Error introducido:** la función `contar_heroes()` devolvía un héroe adicional (`+ 1`).
+- **Pruebas afectadas:** [Indicar cuáles fallaron].
+- **Mensaje de error:** [Ejemplo del registro o resultado real].
+- **Corrección:** se eliminó el `+ 1` y se volvieron a ejecutar las pruebas.
+- **Resultado después de corregir:** [Resultado].
+
+![Ejecución fallida en la Pull Request](img/03-actions-fallo.png)
+
+![Pruebas correctas tras la reparación](img/04-actions-corregido.png)
+
+**Pull Request de Ultron:** [Enlace]
+
+![Pull Request y sus comprobaciones](img/05-pr-ultron.png)
+
+## 7. Workflow completo: tres jobs
+
+| Job | Función |
+| --- | --- |
+| `validar-codigo` | Comprueba la sintaxis de Python. |
+| `ejecutar-pruebas` | Ejecuta los tests unitarios. |
+| `generar-informe` | Genera y publica un informe descargable. |
+
+Los dos primeros jobs pueden ejecutarse en paralelo. El tercero utiliza `needs` para esperar a que ambos terminen correctamente.
+
+**Resultado de la ejecución:** [Resultado]
+
+![Los tres jobs del workflow](img/06-tres-jobs.png)
+
+### Artefacto generado
+
+- **Nombre:** `informe-stark-multiverso`
+- **Archivo incluido:** `informe_multiverso.txt`
+- **Contenido:** listado de universos, héroes y totales.
+- **Utilidad:** conservar y descargar el informe generado por GitHub Actions sin añadirlo al repositorio.
+
+![Artefacto descargado y contenido](img/07-artefacto.png)
+
+## 8. Ramas, Pull Requests y trabajo colaborativo
+
+### Universo alternativo de Spider-Man
+
+- **Rama:** `feature/universo-spiderman`
+- **Cambio realizado:** añadir `Tierra-120703` con dos héroes.
+- **Prueba añadida:** `test_universo_spiderman`.
+- **Comprobación en la PR:** [Resultado].
+- **Enlace a la PR:** [Enlace].
+
+### Protección de `main`
+
+- **Regla configurada:** [Regla/ruleset aplicada, o indicar si no fue posible].
+- **Comprobaciones exigidas:** [Validar sintaxis / Ejecutar pruebas / ninguna].
+- **Resultado:** [Explicar qué se comprobó; no afirmar bloqueo si no se aplicó].
+
+### Misión colaborativa
+
+| Participante | Rama | Trabajo realizado | Pull Request |
+| --- | --- | --- | --- |
+| A | `feature/thor` | Tierra-Asgard y tres héroes | [Enlace] |
+| B | `feature/spiderman` | Tierra-Arácnida y dos héroes | [Enlace] |
+| C | `feature/strange` | Tierra-Mística y tres héroes | [Enlace] |
+| D (opcional) | `feature/vision` | Transferencia de héroes | [Enlace / No realizado] |
+
+**Revisión de otro participante:** [Comentario/revisión o simulación realizada]
+
+**Error colaborativo intencionado:** [Qué se rompió, qué prueba lo detectó y cómo se corrigió]
+
+![Comprobaciones de una PR colaborativa](img/08-pr-colaborativa.png)
+
+## 9. Reto final individual
+
+- **Misión elegida:** [Nombre].
+- **Función implementada:** `[nombre_de_la_funcion(...)]`.
+- **Qué hace:** [Descripción breve].
+- **Prueba normal:** [Caso y resultado].
+- **Prueba límite:** [Caso y resultado].
+- **Prueba de error:** [Caso y resultado].
+- **Resultado en GitHub Actions:** [Resultado].
+
+![Pruebas del reto individual](img/09-reto-individual.png)
+
+## 10. Incidencias y conclusiones
+
+| Incidencia | Causa | Solución |
+| --- | --- | --- |
+| [Error encontrado] | [Motivo] | [Cómo se resolvió] |
+| [Otro error, si procede] | [Motivo] | [Cómo se resolvió] |
+
+**Qué he aprendido:** [Respuesta breve].
+
+**Dificultad principal:** [Respuesta breve].
+
+**Uso en un proyecto real:** [Explicar cómo las comprobaciones automáticas ayudan antes de integrar cambios].
+
+## 11. Evidencias y entrega
+
+- [ ] Repositorio público con código, tests, YAML y README.
+- [ ] Pruebas iniciales ejecutadas.
+- [ ] Captura de ejecución correcta en Actions.
+- [ ] Captura de ejecución fallida.
+- [ ] Captura de las pruebas corregidas.
+- [ ] Captura y enlace de la Pull Request.
+- [ ] Captura de los tres jobs y del artefacto descargado.
+- [ ] Misión colaborativa documentada.
+- [ ] Reto individual con al menos tres pruebas documentado.
