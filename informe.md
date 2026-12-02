@@ -64,21 +64,32 @@ git add .
 git commit -m "Inicio del proyecto STARK Multiverso"
 ```
 
+![alt text](img/repoGithub.png)
 
 ## 4. Pruebas unitarias
+
+[El primer test](tests/test_multiverso.py)
 
 **Comando utilizado:**
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+```
+test_agregar_heroe (test_multiverso.TestMultiverso.test_agregar_heroe) ... ok
+test_contar_heroes (test_multiverso.TestMultiverso.test_contar_heroes) ... ok
+test_evitar_duplicados (test_multiverso.TestMultiverso.test_evitar_duplicados) ... ok
+test_obtener_heroes (test_multiverso.TestMultiverso.test_obtener_heroes) ... ok
+test_universo_inexistente (test_multiverso.TestMultiverso.test_universo_inexistente) ... ok
 
-- **Pruebas iniciales:** 5.
-- **Pruebas finales:** [Número, incluyendo las añadidas].
-- **Qué se comprueba:** contar héroes, consultar héroes, añadirlos, evitar duplicados y consultar universos inexistentes.
-- **Resultado:** [OK / errores encontrados y corregidos].
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
 
-![Pruebas ejecutadas localmente](img/01-pruebas-locales.png)
+OK
+```
+- Una prueba unitaria comprobar si una función de un script funciona antes de introducirlo en un entorno más grande. 
+
+
 
 ## 5. Primer workflow: STARK-CI
 
