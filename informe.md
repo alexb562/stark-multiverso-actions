@@ -95,7 +95,7 @@ OK
 
 **Archivo:** `.github/workflows/stark-ci.yml`
 
-Un *workflow* es una automatización definida en YAML que se ejecuta en GitHub según los eventos configurados.
+Un workflow es una automatización definida en YAML que se ejecuta en GitHub según los eventos configurados.
 
 | Evento | Cuándo se ejecuta |
 | --- | --- |
@@ -103,11 +103,15 @@ Un *workflow* es una automatización definida en YAML que se ejecuta en GitHub s
 | `pull_request` | Al abrir o actualizar una PR hacia `main`. |
 | `workflow_dispatch` | Al iniciarlo manualmente desde GitHub. |
 
-**Primera ejecución automática:** [Resultado y breve descripción]
+[El contenido del workflow que vamos a usar](.github/workflows/stark-ci.yml)
 
-**Ejecución manual:** [Resultado]
-
-![Primera ejecución correcta en Actions](img/02-actions-correcto.png)
+- name - identifica la automatización
+- on - determina cuándo se ejecuta
+- permissions - establece los permisos mínimos del token de ejecución
+- jobs - define los trabajos que va a ejecutar github
+- runs-on - selecciona la máquina virtual
+- steps - contiene una secuencia de operaciones
+- uses - utiliza una acción predefinida
 
 ## 6. Error provocado: Ultron
 
