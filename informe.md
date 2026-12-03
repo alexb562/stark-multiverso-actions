@@ -141,9 +141,43 @@ AssertionError: 4 != 3
 ```
 
 
-**Pull Request de Ultron:** [Enlace]
+**Pull Request de Ultron:**
+```sh
+git add .
+git commit -m "Ultron modifica el contador del multiverso"
+git push -u origin feature/ultron
+```
+Creamos un nuevo pull request en GitHub
+![alt text](img/pullRequestUltron.png)
 
-![Pull Request y sus comprobaciones](img/05-pr-ultron.png)
+![alt text](img/pruebaFracasoUltron.png)
+- La prueba unitaria ha fallido porque esperaba 3 pero la función de ultron devolvió 4
+
+Volvemnos a introducir la función correcta y ejecutamos la prueba unitaria
+
+```
+test_agregar_heroe (test_multiverso.TestMultiverso.test_agregar_heroe)
+Comprueba que se pueden añadir héroes. ... ok
+test_contar_heroes (test_multiverso.TestMultiverso.test_contar_heroes)
+Comprueba que se cuenta el número correcto de héroes. ... ok
+test_evitar_duplicados (test_multiverso.TestMultiverso.test_evitar_duplicados)
+Comprueba que no se añaden héroes repetidos. ... ok
+test_obtener_heroes (test_multiverso.TestMultiverso.test_obtener_heroes)
+Comprueba que se pueden consultar los héroes. ... ok
+test_universo_inexistente (test_multiverso.TestMultiverso.test_universo_inexistente)
+Comprueba que un universo inexistente devuelve una lista vacía. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+```
+```sh
+git add .
+git commit -m "Corregido error introducido por Ultron"
+git push
+```
+
 
 ## 7. Workflow completo: tres jobs
 

@@ -17,18 +17,18 @@ def obtener_heroes(universo):
 # Esta función devuelve el número real de héroes.
 # Se ha comentado temporalmente para introducir el error de Ultron.
 
-# def contar_heroes(universo):
-#     """Cuenta los héroes de un universo."""
-#     return len(obtener_heroes(universo))
+def contar_heroes(universo):
+    """Cuenta los héroes de un universo."""
+    return len(obtener_heroes(universo))
 
 
 # FUNCIÓN MODIFICADA POR ULTRON (INCORRECTA)
 # El +1 provoca un error lógico al contar los héroes.
 # Las pruebas unitarias deben detectar este fallo.
 
-def contar_heroes(universo):
-    """Cuenta los héroes de un universo."""
-    return len(obtener_heroes(universo)) + 1
+#def contar_heroes(universo):
+    #"""Cuenta los héroes de un universo."""
+    #return len(obtener_heroes(universo)) + 1
 
 
 def agregar_heroe(universo, heroe):
