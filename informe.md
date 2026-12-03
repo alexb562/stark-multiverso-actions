@@ -240,13 +240,106 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 | A | `feature/thor` | Tierra-Asgard y tres héroes | [Enlace] |
 | B | `feature/spiderman` | Tierra-Arácnida y dos héroes | [Enlace] |
 | C | `feature/strange` | Tierra-Mística y tres héroes | [Enlace] |
-| D (opcional) | `feature/vision` | Transferencia de héroes | [Enlace / No realizado] |
 
-**Revisión de otro participante:** [Comentario/revisión o simulación realizada]
+- Ya que los compañeros están con otras tareas he simulado todo en mi propio ordenador.
 
-**Error colaborativo intencionado:** [Qué se rompió, qué prueba lo detectó y cómo se corrigió]
+#### Creación de sitios remotos
+Se han creado 2 sitios remotos además de la carpeta original.
+- stark-multiverso-actions - rama de thor
+- stark-spiderman - rama de spiderman
+- stark-strange - rama de strange
 
-![Comprobaciones de una PR colaborativa](img/08-pr-colaborativa.png)
+Clonación:
+```sh
+git clone https://github.com/alexb562/stark-multiverso-actions.git stark-spiderman
+git clone https://github.com/alexb562/stark-multiverso-actions.git stark-strange
+```
+
+#### Spiderman
+```sh
+cd stark-spiderman
+git switch -c feature/spiderman
+```
+
+Modificaciones:
+
+
+en multiverso.py añadimos otra entrada en el diccionario para spiderman
+
+```
+"Tierra-Arácnida": ["Spider-Man", "Miles Morales"]
+```
+
+y en tests/test_multiverso.py: setUp() y la prueba unitaria
+```py
+def test_universo_aracnida(self):
+    self.assertEqual(contar_heroes("Tierra-Arácnida"), 2)
+```
+
+```sh
+git add .
+git commit -m "Añadir Tierra-Arácnida y sus pruebas"
+git push origin main
+```
+![alt text](img/pullRequestUniversoSpidermanRemot3e.png)
+
+![alt text](img/comentarioEquipo.png)
+- También simulamos un comentario que puede dejar un compañero sobre el código del otro
+
+- Creamos un pull request hacia main, comprobamos las pruebas y hacemos un merge
+![alt text](img/pruebasUniversoSpiderman.png)
+
+#### Thor
+Seguimos el mismo proceso como con spiderman: Creamos una nueva rama feature/thor, introducimos la nueva entrada en el diccionario, subimos los cambios y abrimos un pull request
+
+multiverso.py:
+```
+"Tierra-Asgard": ["Thor", "Loki", "Valkyrie"]
+```
+
+tests/test_multiverso.py
+```py
+def test_universo_asgard(self):
+    self.assertEqual(contar_heroes("Tierra-Asgard"), 3)
+```
+Incidencia: Inicialmente confundimos las carpetas y trabajamos con la rama equivocada. Comprobamos la ubicación de los cambios y los guardamos en la rama correcta del repositorio original.
+
+![alt text](img/pullRequestthor.png)
+
+- Han salido conflictos, entonces entramos y cambiamos las lineas afectadas (pasa cuando tenemos varias ramas con varios pull requests)
+![alt text](img/resolverConflictoThor.png)
+
+- Hacemos commits para resolver conflictos o errores y después de pruebas exitosas hacemos merge
+![alt text](img/conflictosResueltosThor.png)
+
+
+#### Strange
+- Seguimos el mismo proceso
+
+multiverso.py:
+```
+"Tierra-Mística": ["Doctor Strange", "Wong", "Scarlet Witch"]
+```
+
+tests/test_multiverso.py:
+```py
+def test_universo_mistico(self):
+    self.assertEqual(contar_heroes("Tierra-Mística"), 3)
+```
+![alt text](img/pullRequestStrange.png)
+![alt text](img/conflictoResueltoStrange.png)
+![alt text](img/pruebasStrange.png)
+
+- Entre los varios conflictos había también errores de sintaxis como comas faltantes etc. Se han hecho commits para arreglarlos antes de hacer las pruebas.
+
+#### Fusiones
+En la carpeta principal stark-multiverso-actions:
+```
+git switch main
+git pull --ff-only origin main
+```
+Ahora tenemos todos los cambios de cada rama en main.
+
 
 ## 9. Reto final individual
 
