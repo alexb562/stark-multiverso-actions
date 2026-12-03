@@ -189,20 +189,25 @@ Volvemos al pull request y vemos con el nuevo commit se ha vuelto a ejecutar la 
 | `ejecutar-pruebas` | Ejecuta los tests unitarios. |
 | `generar-informe` | Genera y publica un informe descargable. |
 
-Los dos primeros jobs pueden ejecutarse en paralelo. El tercero utiliza `needs` para esperar a que ambos terminen correctamente.
+Creamos 
 
-**Resultado de la ejecución:** [Resultado]
+[Generador de informes](generar_informe.py)
 
-![Los tres jobs del workflow](img/06-tres-jobs.png)
+y ejecutarlo
 
-### Artefacto generado
+```python
+python3 generar_informe.py
+```
 
-- **Nombre:** `informe-stark-multiverso`
-- **Archivo incluido:** `informe_multiverso.txt`
-- **Contenido:** listado de universos, héroes y totales.
-- **Utilidad:** conservar y descargar el informe generado por GitHub Actions sin añadirlo al repositorio.
+[Primer informe generado](informe_multiverso.txt)
 
-![Artefacto descargado y contenido](img/07-artefacto.png)
+Añadimos el informe a .gitignore
+
+Actualizamos el .yml para añadir la funcionalidad de crear el informe automatizado. Las tareas no dependen entre sí.  
+- needs - espera hasta que terminen las validaciones anteriores
+- upload-artifact - guarda archivos generados
+
+
 
 ## 8. Ramas, Pull Requests y trabajo colaborativo
 
