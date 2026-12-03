@@ -207,11 +207,7 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 - needs - espera hasta que terminen las validaciones anteriores
 - upload-artifact - guarda archivos generados
 
-![alt text](img/nuevoYml.png)
 
-![alt text](img/artifact.png)
-
-- Además se ha generado el artifacto
 
 ## 8. Ramas, Pull Requests y trabajo colaborativo
 
@@ -223,12 +219,13 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 
 
 
+![alt text](img/pullReqSpiderMan.png)
 
 ### Protección de `main`
 
-- **Regla configurada:** [Regla/ruleset aplicada, o indicar si no fue posible].
-- **Comprobaciones exigidas:** [Validar sintaxis / Ejecutar pruebas / ninguna].
-- **Resultado:** [Explicar qué se comprobó; no afirmar bloqueo si no se aplicó].
+![alt text](img/protegerRama.png)
+
+- Creamos un conjunto de reglas de la rama para exigir un pull request y además validar el sintaxis python y las pruebas unitarias. Eso protege el flujo de trabajo, preveniendo que código defectuoso entre en el pipeline.
 
 ### Misión colaborativa
 
