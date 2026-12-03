@@ -6,7 +6,10 @@ universos = {
     "Tierra-838": ["Doctor Strange", "Capitana Marvel"],
     "Tierra-199999": ["Spider-Man", "Ant-Man"],
     "Tierra-120703": ["Spider-Man", "Gwen Stacy"],
-    "Tierra-Mística": ["Doctor Strange", "Wong", "Scarlet Witch"]
+    "Tierra-Mística": ["Doctor Strange", "Wong", "Scarlet Witch"],
+    "Tierra-Asgard": ["Thor", "Loki", "Valkyrie"],
+    "Tierra-Arácnida": ["Spider-Man", "Miles Morales"]
+
 }
 
 
