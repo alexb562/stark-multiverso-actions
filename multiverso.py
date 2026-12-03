@@ -58,3 +58,8 @@ if __name__ == "__main__":
 
     for nombre in universos:
         print(f"{nombre}: {contar_heroes(nombre)} héroes")
+
+
+
+
+### Mision final - desarrollar nuevas funciones 
