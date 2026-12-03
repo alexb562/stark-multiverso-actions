@@ -178,6 +178,8 @@ git commit -m "Corregido error introducido por Ultron"
 git push
 ```
 
+Volvemos al pull request y vemos con el nuevo commit se ha vuelto a ejecutar la prueba con éxito.
+![alt text](img/corregidoUltron.png)
 
 ## 7. Workflow completo: tres jobs
 
