@@ -48,7 +48,7 @@ class TestMultiverso(unittest.TestCase):
 
     def test_universo_spiderman(self):
         self.assertEqual(
-            contar_heroes("Tierra-120703"), 2
+            contar_heroes("Tierra-120703"), 2)
     
     def test_universo_asgard(self):
         """Comprueba que Tierra-Asgard tiene tres héroes."""
