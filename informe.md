@@ -216,14 +216,16 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 - **Rama:** `feature/universo-spiderman`
 - **Cambio realizado:** añadir `Tierra-120703` con dos héroes.
 - **Prueba añadida:** `test_universo_spiderman`.
-- **Comprobación en la PR:** [Resultado].
-- **Enlace a la PR:** [Enlace].
+
+
+
+![alt text](img/pullReqSpiderMan.png)
 
 ### Protección de `main`
 
-- **Regla configurada:** [Regla/ruleset aplicada, o indicar si no fue posible].
-- **Comprobaciones exigidas:** [Validar sintaxis / Ejecutar pruebas / ninguna].
-- **Resultado:** [Explicar qué se comprobó; no afirmar bloqueo si no se aplicó].
+![alt text](img/protegerRama.png)
+
+- Creamos un conjunto de reglas de la rama para exigir un pull request y además validar el sintaxis python y las pruebas unitarias. Eso protege el flujo de trabajo, preveniendo que código defectuoso entre en el pipeline.
 
 ### Misión colaborativa
 
