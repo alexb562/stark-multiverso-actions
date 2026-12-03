@@ -227,6 +227,12 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 
 - Creamos un conjunto de reglas de la rama para exigir un pull request y además validar el sintaxis python y las pruebas unitarias. Eso protege el flujo de trabajo, preveniendo que código defectuoso entre en el pipeline.
 
+
+![alt text](img/mergeSpiderman.png)
+
+- GitHub hace las pruebas obligatorias que hemos puesto en el ruleset. Cuándo haya terminado podemos hacer el merge.
+
+
 ### Misión colaborativa
 
 | Participante | Rama | Trabajo realizado | Pull Request |
