@@ -207,7 +207,11 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 - needs - espera hasta que terminen las validaciones anteriores
 - upload-artifact - guarda archivos generados
 
+![alt text](img/nuevoYml.png)
 
+![alt text](img/artifact.png)
+
+- Además se ha generado el artifacto
 
 ## 8. Ramas, Pull Requests y trabajo colaborativo
 
@@ -216,8 +220,9 @@ Actualizamos el .yml para añadir la funcionalidad de crear el informe automatiz
 - **Rama:** `feature/universo-spiderman`
 - **Cambio realizado:** añadir `Tierra-120703` con dos héroes.
 - **Prueba añadida:** `test_universo_spiderman`.
-- **Comprobación en la PR:** [Resultado].
-- **Enlace a la PR:** [Enlace].
+
+
+
 
 ### Protección de `main`
 
