@@ -1,4 +1,5 @@
 import unittest
+
 from multiverso import (
     obtener_heroes,
     contar_heroes,
@@ -11,7 +12,7 @@ from multiverso import (
 class TestMultiverso(unittest.TestCase):
 
     def setUp(self):
-        """Restaurar los datos antes de cada prueba."""
+        """Restaura los datos antes de cada prueba."""
         universos.clear()
         universos.update({
             "Tierra-616": ["Iron Man", "Thor", "Hulk"],
@@ -20,34 +21,26 @@ class TestMultiverso(unittest.TestCase):
         })
 
     def test_contar_heroes(self):
-        self.assertEqual(
-            contar_heroes("Tierra-616"), 3
-        )
+        """Comprueba que se cuenta el número correcto de héroes."""
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
 
     def test_obtener_heroes(self):
-        self.assertIn(
-            "Thor",
-            obtener_heroes("Tierra-616")
-        )
+        """Comprueba que se pueden consultar los héroes."""
+        self.assertIn("Thor", obtener_heroes("Tierra-616"))
 
     def test_agregar_heroe(self):
+        """Comprueba que se pueden añadir héroes."""
         agregar_heroe("Tierra-616", "Hawkeye")
-
-        self.assertTrue(
-            existe_heroe("Tierra-616", "Hawkeye")
-        )
+        self.assertTrue(existe_heroe("Tierra-616", "Hawkeye"))
 
     def test_evitar_duplicados(self):
+        """Comprueba que no se añaden héroes repetidos."""
         agregar_heroe("Tierra-616", "Thor")
-
-        self.assertEqual(
-            contar_heroes("Tierra-616"), 3
-        )
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
 
     def test_universo_inexistente(self):
-        self.assertEqual(
-            obtener_heroes("Tierra-999"), []
-        )
+        """Comprueba que un universo inexistente devuelve una lista vacía."""
+        self.assertEqual(obtener_heroes("Tierra-999"), [])
 
 
 if __name__ == "__main__":

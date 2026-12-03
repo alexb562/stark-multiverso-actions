@@ -113,23 +113,71 @@ Un workflow es una automatización definida en YAML que se ejecuta en GitHub seg
 - steps - contiene una secuencia de operaciones
 - uses - utiliza una acción predefinida
 
+![Workflow hecho](img/workflowHecho.png)
+
+- GitHub usa una máquina temporal Ubuntu para correr las pruebas unitarias (las que hemos definido en el .yml).
+
 ## 6. Error provocado: Ultron
 
 - **Rama:** `feature/ultron`
 - **Archivo modificado:** `multiverso.py`
 - **Error introducido:** la función `contar_heroes()` devolvía un héroe adicional (`+ 1`).
-- **Pruebas afectadas:** [Indicar cuáles fallaron].
-- **Mensaje de error:** [Ejemplo del registro o resultado real].
-- **Corrección:** se eliminó el `+ 1` y se volvieron a ejecutar las pruebas.
-- **Resultado después de corregir:** [Resultado].
 
-![Ejecución fallida en la Pull Request](img/03-actions-fallo.png)
+```sh
+def contar_heroes(universo):
+    """Cuenta los héroes de un universo."""
+    return len(obtener_heroes(universo)) + 1
+```
 
-![Pruebas correctas tras la reparación](img/04-actions-corregido.png)
+```
+FAIL: test_contar_heroes (test_multiverso.TestMultiverso.test_contar_heroes)
+Comprueba que se cuenta el número correcto de héroes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/alex/Projects/asir2/iaw/proyectos-git/stark-multiverso-actions/tests/test_multiverso.py", line 25, in test_contar_heroes
+    self.assertEqual(contar_heroes("Tierra-616"), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 3
+```
 
-**Pull Request de Ultron:** [Enlace]
 
-![Pull Request y sus comprobaciones](img/05-pr-ultron.png)
+**Pull Request de Ultron:**
+```sh
+git add .
+git commit -m "Ultron modifica el contador del multiverso"
+git push -u origin feature/ultron
+```
+Creamos un nuevo pull request en GitHub
+![alt text](img/pullRequestUltron.png)
+
+![alt text](img/pruebaFracasoUltron.png)
+- La prueba unitaria ha fallido porque esperaba 3 pero la función de ultron devolvió 4
+
+Volvemnos a introducir la función correcta y ejecutamos la prueba unitaria
+
+```
+test_agregar_heroe (test_multiverso.TestMultiverso.test_agregar_heroe)
+Comprueba que se pueden añadir héroes. ... ok
+test_contar_heroes (test_multiverso.TestMultiverso.test_contar_heroes)
+Comprueba que se cuenta el número correcto de héroes. ... ok
+test_evitar_duplicados (test_multiverso.TestMultiverso.test_evitar_duplicados)
+Comprueba que no se añaden héroes repetidos. ... ok
+test_obtener_heroes (test_multiverso.TestMultiverso.test_obtener_heroes)
+Comprueba que se pueden consultar los héroes. ... ok
+test_universo_inexistente (test_multiverso.TestMultiverso.test_universo_inexistente)
+Comprueba que un universo inexistente devuelve una lista vacía. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+```
+```sh
+git add .
+git commit -m "Corregido error introducido por Ultron"
+git push
+```
+
 
 ## 7. Workflow completo: tres jobs
 
