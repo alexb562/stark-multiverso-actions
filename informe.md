@@ -343,37 +343,69 @@ Ahora tenemos todos los cambios de cada rama en main.
 
 ## 9. Reto final individual
 
-- **Misión elegida:** [Nombre].
-- **Función implementada:** `[nombre_de_la_funcion(...)]`.
-- **Qué hace:** [Descripción breve].
-- **Prueba normal:** [Caso y resultado].
-- **Prueba límite:** [Caso y resultado].
-- **Prueba de error:** [Caso y resultado].
-- **Resultado en GitHub Actions:** [Resultado].
+En la rama Thor se ha planteado crear una función que crea un diccionario con cada planeta y el número de héroes dentro.
 
-![Pruebas del reto individual](img/09-reto-individual.png)
+En multiverso.py:
+
+```py
+# thor - cuenta el numero de heroes en cada universo. usa len para contar, y sigue el formato diccionario[clave]. 
+# Se guardan los resultados en un diccionario resultados porque es mas facil a la hora de probar las pruebas unitarias.
+def contar_total_heroes_cada_universo():
+    resultados = {}
+    for planeta in universos:
+        # usamos un bucle, coge el nombre de cada planeta y cuantos heroes estan
+        resultados[planeta] = len(universos[planeta])
+    return resultados
+```
+
+En tests/tests_multiverso.py:
+
+```py
+# pruebas unitarias para nuestra funcion final
+
+    # caso normal
+    def test_contar_total_heroes_cada_universo(self):
+        resultado = contar_total_heroes_cada_universo()
+        # comprueba si el resultado es exactamente 3
+        self.assertEqual(resultado["Tierra-616"], 3)
+
+
+    # caso limite - si tenemos un resultado inusual
+    def test_contar_total_universo_vacio(self):
+    # Añadir un universo sin héroes
+        universos["Tierra Vacia"] = []
+        resultado = contar_total_heroes_cada_universo()
+        self.assertEqual(resultado["Tierra Vacia"], 0)
+
+
+    # caso invalido - si guardamos un valor no valido como None
+    def test_contar_total_datos_invalidos(self):
+        universos["Tierra-Error"] = None
+        with self.assertRaises(TypeError):
+            resultado = contar_total_heroes_cada_universo()
+```
+- Hemos creado 3 pruebas: una que comprueba un caso normal (para ver si el número de héroes contados en un planeta es correcto), un caso límite (un resultado inusual, por ejemplo en un planeta vacío con 0 héroes), y un caso incorrecto (para comprobar una excepción).
+
+```sh
+git add multiverso.py tests/test_multiverso.py 
+git commit -m "funcion final de thor anadido"
+git push origin feature/thor
+```
+![alt text](img/funcionFinal.png)
+
+- Creamos un request y dejamos que se ejecuten las pruebas. Al final hacemos un merge
+
 
 ## 10. Incidencias y conclusiones
 
 | Incidencia | Causa | Solución |
 | --- | --- | --- |
-| [Error encontrado] | [Motivo] | [Cómo se resolvió] |
-| [Otro error, si procede] | [Motivo] | [Cómo se resolvió] |
+| Conflictos al fusionar ramas | Varios integrantes modificaron los mismos archivos (`multiverso.py` y `test_multiverso.py`). | Se resolvieron los conflictos manualmente desde GitHub, conservando los cambios necesarios. |
+| Errores de sintaxis | Durante la resolución de conflictos faltaban comas y un paréntesis de cierre. | Se corrigió el código y se verificó que GitHub Actions ejecutara las pruebas correctamente. |
+| Pruebas fallidas por Ultron | Se modificó intencionadamente la función `contar_heroes()` para devolver un resultado incorrecto. | Se corrigió la función y se comprobó que las pruebas volvieran a pasar. |
 
-**Qué he aprendido:** [Respuesta breve].
+### Conclusiones
 
-**Dificultad principal:** [Respuesta breve].
+Este proyecto me ha ayudado mucho a entender como se desarrolla código con pruebas incrementales en un entorno real y colaborativo. En la vida real no se sube código a golpes sin comprobarlo; se usa Git para crear automatización y etapas diferentes para comprobar que código defectuoso no entre en el pipeline principal. Git es fenomenal para crear una jerarquía con protecciones: por ejemplo podemos proteger las ramas para que un junior tenga que crear un pull request para cada cambio.  
 
-**Uso en un proyecto real:** [Explicar cómo las comprobaciones automáticas ayudan antes de integrar cambios].
 
-## 11. Evidencias y entrega
-
-- [ ] Repositorio público con código, tests, YAML y README.
-- [ ] Pruebas iniciales ejecutadas.
-- [ ] Captura de ejecución correcta en Actions.
-- [ ] Captura de ejecución fallida.
-- [ ] Captura de las pruebas corregidas.
-- [ ] Captura y enlace de la Pull Request.
-- [ ] Captura de los tres jobs y del artefacto descargado.
-- [ ] Misión colaborativa documentada.
-- [ ] Reto individual con al menos tres pruebas documentado.
