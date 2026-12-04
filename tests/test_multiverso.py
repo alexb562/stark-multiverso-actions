@@ -5,6 +5,8 @@ from multiverso import (
     contar_heroes,
     agregar_heroe,
     existe_heroe,
+    # funcion reto final
+    contar_total_heroes_cada_universo,
     universos
 )
 
@@ -62,6 +64,29 @@ class TestMultiverso(unittest.TestCase):
         """Comprueba que Tierra-Mística tiene tres héroes."""
         self.assertEqual(contar_heroes("Tierra-Mística"), 3)
 
+    # pruebas unitarias para nuestra funcion final
+
+    # caso normal
+    def test_contar_total_heroes_cada_universo(self):
+        resultado = contar_total_heroes_cada_universo()
+        # comprueba si el resultado es exactamente 3
+        self.assertEqual(resultado["Tierra-616"], 3)
+
+
+    # caso limite - si tenemos un resultado inusual
+    def test_contar_total_universo_vacio(self):
+    # Añadir un universo sin héroes
+        universos["Tierra Vacia"] = []
+        resultado = contar_total_heroes_cada_universo()
+        self.assertEqual(resultado["Tierra Vacia"], 0)
+
+
+    # caso invalido - si guardamos un valor no valido como None
+    def test_contar_total_datos_invalidos(self):
+        universos["Tierra-Error"] = None
+        with self.assertRaises(TypeError):
+            resultado = contar_total_heroes_cada_universo()
+      
 
 if __name__ == "__main__":
     unittest.main()

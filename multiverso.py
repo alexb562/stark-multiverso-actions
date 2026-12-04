@@ -62,4 +62,13 @@ if __name__ == "__main__":
 
 
 
-### Mision final - desarrollar nuevas funciones 
+### Mision final - desarrollar nueva funcion
+
+# thor - cuenta el numero de heroes en cada universo. usa len para contar, y sigue el formato diccionario[clave]. 
+# Se guardan los resultados en un diccionario resultados porque es mas facil a la hora de probar las pruebas unitarias.
+def contar_total_heroes_cada_universo():
+    resultados = {}
+    for planeta in universos:
+        # usamos un bucle, coge el nombre de cada planeta y cuantos heroes estan
+        resultados[planeta] = len(universos[planeta])
+    return resultados
